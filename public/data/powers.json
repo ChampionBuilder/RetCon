@@ -6870,7 +6870,7 @@
     "power_id": 154,
     "powerset_id": "Technology",
     "framework_id": "Gadgeteering",
-    "name": "Grants a 42/50/60% increase to all damage. + When activated, all powers that are currently recharging have their recharge time reduced by -12/-15/-18 sec. This does not affect Ultimate or Active powers. + Can be used while Held or Confused. + Applies Break Free damage to any Holds, Roots, or Disables affecting you. + Activates a shared cooldown of 90 sec on all Active Offenses.",
+    "name": "Nanobot Swarm",
     "tier": 1,
     "power_type": "ACTIVE_OFFENSE",
     "advantages": [
@@ -6887,7 +6887,7 @@
     "range_tags": [
       "Targets self"
     ],
-    "tooltip": "Grants a 42/50/60% increase to all damage. + When activated, all powers that are currently recharging have their recharge time reduced by -12/-15/-28 sec. This does not affect Ultimate or Active powers. + Can be used while Held or Confused. + Applies Break Free damage to any Holds, Roots, or Disables affecting you. + Activates a shared cooldown of 90 sec on all Active Offenses.",
+    "tooltip": "Grants a 42/50/60% increase to all damage. + When activated, all powers that are currently recharging have their recharge time reduced by -12/-15/-18 sec. This does not affect Ultimate or Active powers. + Can be used while Held or Confused. + Applies Break Free damage to any Holds, Roots, or Disables affecting you. + Activates a shared cooldown of 90 sec on all Active Offenses.",
     "apply_tag": [],
     "refresh_tag": [],
     "synergy_tag": [],
