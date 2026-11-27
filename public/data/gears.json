@@ -3856,7 +3856,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Offense"
+      "Offense",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -3898,7 +3899,8 @@
     ],
     "mod_slots": [
       [
-        "Offense"
+        "Offense",
+        "Multicore"
       ]
     ]
   },
@@ -3915,7 +3917,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Defense"
+      "Defense",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -3957,7 +3960,8 @@
     ],
     "mod_slots": [
       [
-        "Defense"
+        "Defense",
+        "Multicore"
       ]
     ]
   },
@@ -3974,7 +3978,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Utility"
+      "Utility",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -4016,7 +4021,8 @@
     ],
     "mod_slots": [
       [
-        "Utility"
+        "Utility",
+        "Multicore"
       ]
     ]
   },
@@ -4033,7 +4039,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Offense"
+      "Offense",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -4075,7 +4082,8 @@
     ],
     "mod_slots": [
       [
-        "Offense"
+        "Offense",
+        "Multicore"
       ]
     ]
   },
@@ -4092,7 +4100,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Defense"
+      "Defense",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -4134,7 +4143,8 @@
     ],
     "mod_slots": [
       [
-        "Defense"
+        "Defense",
+        "Multicore"
       ]
     ]
   },
@@ -4151,7 +4161,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Utility"
+      "Utility",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -4193,7 +4204,8 @@
     ],
     "mod_slots": [
       [
-        "Utility"
+        "Utility",
+        "Multicore"
       ]
     ]
   },
@@ -4210,7 +4222,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Offense"
+      "Offense",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -4252,7 +4265,8 @@
     ],
     "mod_slots": [
       [
-        "Offense"
+        "Offense",
+        "Multicore"
       ]
     ]
   },
@@ -4269,7 +4283,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Defense"
+      "Defense",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -4311,7 +4326,8 @@
     ],
     "mod_slots": [
       [
-        "Defense"
+        "Defense",
+        "Multicore"
       ]
     ]
   },
@@ -4328,7 +4344,8 @@
     "set_piece_bonus": null,
     "override_set_bonus": false,
     "mod_slot_1": [
-      "Utility"
+      "Utility",
+      "Multicore"
     ],
     "mod_slot_2": [],
     "mod_slot_3": [],
@@ -4370,7 +4387,8 @@
     ],
     "mod_slots": [
       [
-        "Utility"
+        "Utility",
+        "Multicore"
       ]
     ]
   },
