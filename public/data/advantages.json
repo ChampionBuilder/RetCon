@@ -1869,7 +1869,7 @@
     "advantage_id": 107,
     "name": "Concussion",
     "points_cost": 2,
-    "tooltip": "Applies Trauma. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals.",
+    "tooltip": "Applies Trauma.Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
     "apply_tag": [
       "Trauma"
     ],
@@ -1977,7 +1977,7 @@
     "advantage_id": 113,
     "name": "Conditioning",
     "points_cost": 2,
-    "tooltip": "Allows Control powers to apply Trauma. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals.",
+    "tooltip": "Allows Control powers to apply Trauma. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
     "apply_tag": [
       "Trauma"
     ],
@@ -3048,7 +3048,7 @@
     "advantage_id": 172,
     "name": "Drop Kick",
     "points_cost": 2,
-    "tooltip": "Applies Trauma. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals.",
+    "tooltip": "Applies Trauma.Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
     "apply_tag": [
       "Trauma"
     ],
@@ -9836,7 +9836,7 @@
     "advantage_id": 545,
     "name": "Stinging Bee",
     "points_cost": 2,
-    "tooltip": "Applies Trauma to the target. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals.",
+    "tooltip": "Applies Trauma.Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
     "apply_tag": [
       "Trauma"
     ],
@@ -10380,7 +10380,7 @@
     "advantage_id": 575,
     "name": "They Never Go Easy",
     "points_cost": 2,
-    "tooltip": "Applies Trauma to the target. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals.",
+    "tooltip": "Applies Trauma.Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
     "apply_tag": [
       "Trauma"
     ],
@@ -10637,7 +10637,7 @@
     "advantage_id": 589,
     "name": "Trauma",
     "points_cost": 2,
-    "tooltip": "Applies Trauma to the target. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals.",
+    "tooltip": "Applies Trauma.Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
     "apply_tag": [
       "Trauma"
     ],
@@ -11163,7 +11163,7 @@
     "advantage_id": 618,
     "name": "Void",
     "points_cost": 2,
-    "tooltip": "Applies Trauma to the target. Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals.",
+    "tooltip": "Applies Trauma.Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
     "apply_tag": [
       "Trauma"
     ],
@@ -13162,6 +13162,24 @@
     "tooltip": "When this combo is completed, Knocks Down your primary target",
     "apply_tag": [
       "Knock Down"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "advantage_id": 727,
+    "name": "Head Trauma",
+    "points_cost": 2,
+    "tooltip": "Applies Trauma.Trauma ends any healing over time effects on your target and causes them to receive only 50% benefit from any other incoming heals for 6 sec.",
+    "apply_tag": [
+      "Trauma"
     ],
     "refresh_tag": [],
     "synergy_tag": [],
