@@ -45962,7 +45962,7 @@
     "power_id": 1086,
     "powerset_id": "PVD",
     "framework_id": "Unarmed",
-    "name": "Enhanced Strikes",
+    "name": "Enchanted Strikes",
     "tier": null,
     "power_type": "MELEE_AOE_DAMAGE",
     "advantages": [],
@@ -46436,7 +46436,7 @@
     "scaling_stats": [],
     "power_dependency": [],
     "source": [
-      "Lemurian Invasion Event: Store"
+      "Lemurian Invasion Event: Reward"
     ],
     "icon_override": "Sidekick_Lemurian_Golem",
     "is_disabled": false,
@@ -46477,9 +46477,219 @@
     "scaling_stats": [],
     "power_dependency": [],
     "source": [
-      "Lemurian Invasion Event: Store"
+      "Lemurian Invasion Event: Reward"
     ],
     "icon_override": "Sidekick_Ionic_Sorcerer",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1099,
+    "powerset_id": "Device",
+    "framework_id": "Sidekick",
+    "name": "Icicle",
+    "tier": null,
+    "power_type": "CONTROLLABLE_PET",
+    "advantages": [],
+    "activation_type": "CLICK",
+    "cost": null,
+    "activation_time": 1,
+    "max_duration": 900,
+    "tick_rate": null,
+    "cooldown": 300,
+    "range_tags": [
+      "Targets self"
+    ],
+    "tooltip": "Role: Ranged DPS + Damage type: Cold + Special effects: Chill, Hard Frost, Knock Up + You may only have one Sidekick active at one time. + This item cannot be used in PVP. + This item is not affected by cooldown reduction.",
+    "apply_tag": [
+      "Chill",
+      "Hard Frost",
+      "Knock Up"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [
+      "Cold"
+    ],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [
+      "Winter Event: Reward"
+    ],
+    "icon_override": "Sidekick_Icicle",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1100,
+    "powerset_id": "Device",
+    "framework_id": "Sidekick",
+    "name": "Recoil",
+    "tier": null,
+    "power_type": "CONTROLLABLE_PET",
+    "advantages": [],
+    "activation_type": "CLICK",
+    "cost": null,
+    "activation_time": 1,
+    "max_duration": 900,
+    "tick_rate": null,
+    "cooldown": 300,
+    "range_tags": [
+      "Targets self"
+    ],
+    "tooltip": "Role: DPS + Damage type: Crushing + Special effects: Armor Piercing, Disorient, Stun + You may only have one Sidekick active at one time. + This item cannot be used in PVP. + This item is not affected by cooldown reduction.",
+    "apply_tag": [
+      "Armor Piercing",
+      "Disorient",
+      "Stun"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [
+      "Crushing"
+    ],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [
+      "Nighthawk Event: Reward"
+    ],
+    "icon_override": "Sidekick_Recoil",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1101,
+    "powerset_id": "Device",
+    "framework_id": "Sidekick",
+    "name": "Pistolwhip",
+    "tier": null,
+    "power_type": "CONTROLLABLE_PET",
+    "advantages": [],
+    "activation_type": "CLICK",
+    "cost": null,
+    "activation_time": 1,
+    "max_duration": 900,
+    "tick_rate": null,
+    "cooldown": 300,
+    "range_tags": [
+      "Targets self"
+    ],
+    "tooltip": "Role: DPS + Damage type: Piercing + Special effects: Bleed, Snare, Knockback, Stun + You may only have one Sidekick active at one time. + This item cannot be used in PVP. + This item is not affected by cooldown reduction.",
+    "apply_tag": [
+      "Bleed",
+      "Snare",
+      "Knockback",
+      "Stun"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [
+      "Piercing"
+    ],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [
+      "Nighthawk Event: Reward"
+    ],
+    "icon_override": "Sidekick_Pistolwhip",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1102,
+    "powerset_id": "Device",
+    "framework_id": "Sidekick",
+    "name": "Galaxther",
+    "tier": null,
+    "power_type": "CONTROLLABLE_PET",
+    "advantages": [],
+    "activation_type": "CLICK",
+    "cost": null,
+    "activation_time": 1,
+    "max_duration": 900,
+    "tick_rate": null,
+    "cooldown": 300,
+    "range_tags": [
+      "Targets self"
+    ],
+    "tooltip": "Role: DPS + Damage type: Dimensional + Special effects: Knock, Fear, Stun, Team Heal + You may only have one Sidekick active at one time. + This item cannot be used in PVP. + This item is not affected by cooldown reduction.",
+    "apply_tag": [
+      "Knock",
+      "Fear",
+      "Stun"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [
+      "Team Heal"
+    ],
+    "damage_type": [
+      "Dimensional"
+    ],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [
+      "Anniversary Event: Reward"
+    ],
+    "icon_override": "Sidekick_Galaxther",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1103,
+    "powerset_id": "Device",
+    "framework_id": "Sidekick",
+    "name": "Azure",
+    "tier": null,
+    "power_type": "CONTROLLABLE_PET",
+    "advantages": [],
+    "activation_type": "CLICK",
+    "cost": null,
+    "activation_time": 1,
+    "max_duration": 900,
+    "tick_rate": null,
+    "cooldown": 300,
+    "range_tags": [
+      "Targets self"
+    ],
+    "tooltip": "Role: DPS + Damage type: Electrical, Sonic + Special effects: Knock, Negative Ions, Superconductor, Disorient + You may only have one Sidekick active at one time. + This item cannot be used in PVP. + This item is not affected by cooldown reduction.",
+    "apply_tag": [
+      "Knock",
+      "Negative Ions",
+      "Superconductor",
+      "Disorient"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [
+      "Electrical",
+      "Sonic"
+    ],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [
+      "Anniversary Event: Reward"
+    ],
+    "icon_override": "Sidekick_Galaxther",
     "is_disabled": false,
     "display_override": null
   }

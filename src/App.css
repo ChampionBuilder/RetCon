@@ -639,9 +639,9 @@ h3 {
 
 @media (max-width: 1100px) and (orientation: portrait) {
   .app-shell {
-    --app-header-height: 92px;
+    --app-header-height: 114px;
     --vertical-workspace-panel-height: 85dvh;
-    --vertical-workspace-rail-height: 30px;
+    --vertical-workspace-rail-height: 36px;
     width: 100%;
     max-width: 100vw;
   }
@@ -649,14 +649,14 @@ h3 {
   .app-header {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    grid-template-rows: 26px 23px 23px;
+    grid-template-rows: repeat(3, 30px);
     grid-template-areas:
       "logo logo logo name name name name name name name"
       "builds builds save save copy copy resources resources about about"
       "check check check import import import randomize randomize reset reset";
     align-items: center;
-    column-gap: 3px;
-    row-gap: 6px;
+    column-gap: 5px;
+    row-gap: 7px;
     padding: 4px;
   }
 
@@ -690,8 +690,10 @@ h3 {
     min-width: 60px;
   }
 
-  .header-control--name input {
+  .app-header .header-control--name input {
     width: 100%;
+    height: 30px;
+    font-size: 14px;
   }
 
   .app-header .top-tabs {
@@ -736,10 +738,10 @@ h3 {
   .app-header .utility-button,
   .app-header .reset-menu__trigger {
     min-width: 0;
-    min-height: 23px;
+    min-height: 30px;
     padding-right: 4px;
     padding-left: 4px;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .app-header .reset-menu__trigger {
@@ -855,6 +857,14 @@ h3 {
   .workspace-grid .panel-title-button {
     color: #d7ddea;
     transform: translateY(-1px);
+  }
+
+  .workspace-grid .build-panel__header {
+    gap: 0;
+  }
+
+  .build-panel__header > h2 {
+    flex: 1 1 auto;
   }
 
   .workspace-panel-rail,
@@ -2303,8 +2313,11 @@ h3 {
 @media (max-width: 1100px) and (orientation: portrait) {
   .framework-strip {
     --framework-strip-rows: 3;
+    --framework-strip-gap: 4px;
+    --framework-layout-gap: 4px;
     flex-basis: 110px;
     height: 110px;
+    margin-bottom: 4px;
   }
 
   .build-power-selection-dialog .power-selection-grid,
@@ -2349,19 +2362,37 @@ h3 {
 
   .app-shell .search-row {
     display: grid;
-    flex: 0 0 53px;
+    flex: 0 0 64px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(2, 24px);
-    gap: 5px;
+    grid-template-rows: repeat(2, 30px);
+    gap: 4px;
   }
 
   .app-shell .search-row .search-field {
     grid-column: 1 / -1;
   }
 
+  .app-shell .search-row .search-field input {
+    height: 30px;
+  }
+
+  .app-shell .search-row .search-field::before {
+    top: 9px;
+  }
+
+  .app-shell .search-row .search-field::after {
+    top: 19px;
+  }
+
+  .app-shell .search-row .search-field__clear {
+    top: 50%;
+    translate: 0 -50%;
+  }
+
   .app-shell .search-row .search-scope-checkbox,
   .app-shell .search-row .search-filter-button {
     width: 100%;
+    height: 30px;
     justify-content: center;
   }
 

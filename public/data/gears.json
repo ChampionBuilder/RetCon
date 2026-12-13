@@ -5334,5 +5334,559 @@
         "Enhancement"
       ]
     ]
+  },
+  {
+    "gear_id": 71,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Offense",
+    "name": "Bleak Harbinger's Carapace",
+    "gear_tooltip": null,
+    "gear_bonus": "Defense=7.1;Threat=20;When you are at full health, grants 50% resistance to all damage. +  If you have less than full health, but greater than half of your health, grants 20% resistance to all damage. + If you have less than half of your health, grants 5% resistance to all damage.",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": "3=Max_HP=1000",
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Enhancement"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Defense",
+        "value": 7.1
+      },
+      {
+        "type": "Threat",
+        "value": 20
+      }
+    ],
+    "bonus_text": [
+      "When you are at full health, grants 50% resistance to all damage. +  If you have less than full health, but greater than half of your health, grants 20% resistance to all damage. + If you have less than half of your health, grants 5% resistance to all damage."
+    ],
+    "set_piece_bonuses": [
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Max_HP",
+            "value": 1000
+          }
+        ],
+        "text": []
+      }
+    ],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Enhancement"
+      ]
+    ]
+  },
+  {
+    "gear_id": 72,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Offense",
+    "name": "Rampage Gloves of Destruction",
+    "gear_tooltip": null,
+    "gear_bonus": "Critical_Strike=103",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": "3=Offense=150;Threat=-20",
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Enhancement"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Critical_Strike",
+        "value": 103
+      }
+    ],
+    "bonus_text": [],
+    "set_piece_bonuses": [
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Offense",
+            "value": 150
+          },
+          {
+            "type": "Threat",
+            "value": -20
+          }
+        ],
+        "text": []
+      }
+    ],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Enhancement"
+      ]
+    ]
+  },
+  {
+    "gear_id": 73,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Offense",
+    "name": "Rampage Gloves of Healing",
+    "gear_tooltip": null,
+    "gear_bonus": "Healing_Bonus=30",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": "3=Max_HP=750;Threat=-20",
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Enhancement"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Healing_Bonus",
+        "value": 30
+      }
+    ],
+    "bonus_text": [],
+    "set_piece_bonuses": [
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Max_HP",
+            "value": 750
+          },
+          {
+            "type": "Threat",
+            "value": -20
+          }
+        ],
+        "text": []
+      }
+    ],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Enhancement"
+      ]
+    ]
+  },
+  {
+    "gear_id": 74,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Offense",
+    "name": "Rampage Gloves of Defense",
+    "gear_tooltip": null,
+    "gear_bonus": "Defense=23",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": "3=CC_Strength=50;Threat=-20",
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Enhancement"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Defense",
+        "value": 23
+      }
+    ],
+    "bonus_text": [],
+    "set_piece_bonuses": [
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "CC_Strength",
+            "value": 50
+          },
+          {
+            "type": "Threat",
+            "value": -20
+          }
+        ],
+        "text": []
+      }
+    ],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Enhancement"
+      ]
+    ]
+  },
+  {
+    "gear_id": 75,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Defense",
+    "name": "Rampage Armor of Agility",
+    "gear_tooltip": null,
+    "gear_bonus": "Dodge_Chance=114",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": null,
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Armoring"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Dodge_Chance",
+        "value": 114
+      }
+    ],
+    "bonus_text": [],
+    "set_piece_bonuses": [],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Armoring"
+      ]
+    ]
+  },
+  {
+    "gear_id": 76,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Defense",
+    "name": "Rampage Armor of Fitness",
+    "gear_tooltip": null,
+    "gear_bonus": "Max_HP=737",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": null,
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Armoring"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Max_HP",
+        "value": 737
+      }
+    ],
+    "bonus_text": [],
+    "set_piece_bonuses": [],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Armoring"
+      ]
+    ]
+  },
+  {
+    "gear_id": 77,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Utility",
+    "name": "Rampage Mask of Speed",
+    "gear_tooltip": null,
+    "gear_bonus": "Cooldown_Reduction=101",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": null,
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Utility",
+      "Multicore"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Cooldown_Reduction",
+        "value": 101
+      }
+    ],
+    "bonus_text": [],
+    "set_piece_bonuses": [],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Utility",
+        "Multicore"
+      ]
+    ]
+  },
+  {
+    "gear_id": 78,
+    "gear_set": "Rampage",
+    "gear_slot": "Secondary",
+    "gear_type": "Utility",
+    "name": "Rampage Mask of Efficiency",
+    "gear_tooltip": null,
+    "gear_bonus": "Cost_Discount=101",
+    "set_tooltip": null,
+    "set_bonus": "2=Super_Stats=15|3=Super_Stats=10",
+    "set_piece_bonus": null,
+    "override_set_bonus": false,
+    "mod_slot_1": [
+      "Utility",
+      "Multicore"
+    ],
+    "mod_slot_2": [],
+    "mod_slot_3": [],
+    "mod_slot_4": [],
+    "max_rank": 9,
+    "tag": [],
+    "source": [],
+    "icon_override": null,
+    "is_disabled": true,
+    "display_override": null,
+    "bonuses": [
+      {
+        "type": "Cost_Discount",
+        "value": 101
+      }
+    ],
+    "bonus_text": [],
+    "set_piece_bonuses": [],
+    "set_piece_bonus_text": [],
+    "set_bonuses": [
+      {
+        "pieces": 2,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 15
+          }
+        ],
+        "text": []
+      },
+      {
+        "pieces": 3,
+        "bonuses": [
+          {
+            "type": "Super_Stats",
+            "value": 10
+          }
+        ],
+        "text": []
+      }
+    ],
+    "mod_slots": [
+      [
+        "Utility",
+        "Multicore"
+      ]
+    ]
   }
 ]
