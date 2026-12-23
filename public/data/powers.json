@@ -8164,8 +8164,8 @@
     "cost": 121,
     "activation_time": 1.67,
     "max_duration": null,
-    "tick_rate": 20,
-    "cooldown": null,
+    "tick_rate": null,
+    "cooldown": 20,
     "range_tags": [
       "Targets foe",
       "100 feet"
@@ -19286,7 +19286,7 @@
       5
     ],
     "activation_type": "CHARGE",
-    "cost": "25-42",
+    "cost": "37-68",
     "activation_time": 0.67,
     "max_duration": 1.33,
     "tick_rate": null,
@@ -19295,7 +19295,7 @@
       "Targets foe",
       "10 feet"
     ],
-    "tooltip": "Deals 271-769 Crushing Damage and your target is Knocked Up. Staggered targets are Knocked Back. + Deals an additional 5% damage for each of your stacks of Stagger on the target.",
+    "tooltip": "Deals 360-1023 Crushing Damage and your target is Knocked Up. Staggered targets are Knocked Back. + Deals an additional 5% damage for each of your stacks of Stagger on the target.",
     "apply_tag": [
       "Knock Back",
       "Knock Up"
@@ -19308,7 +19308,7 @@
     "damage_type": [
       "Crushing"
     ],
-    "damage_values": "769",
+    "damage_values": "1023",
     "healing_values": null,
     "control_values": null,
     "scaling_stats": [],
@@ -29334,7 +29334,7 @@
     "source": [
       "Collectors Store"
     ],
-    "icon_override": "TravelPower_MachSpeed",
+    "icon_override": "TravelPower_PowerSkating",
     "is_disabled": false,
     "display_override": null
   },
@@ -32294,7 +32294,7 @@
       "50 feet",
       "25 feet Sphere"
     ],
-    "tooltip": "Deals 793 Fire Damage to your primary target and 528 Fire Damage to nearby foes. + Applies Clinging Flames to affected targets, dealing 140 Fire Damage every 2 sec for 12 sec and may leap to nearby foes. + Applies Unstable Accelerant to affected targets for 12 sec. + Unstable Accelerant reduces resistance to your Burning effects by 50%. Clinging Flames, Leaping Flames, Fire Snake, and Pyre Patches are considered Burning effects.+ Creates a Scorched Earth on the main target for 12 sec, causing affected targets within 25ft to take 10% increased Fire Damage. This effect is considered to be a Ultimate Rune. + Activates a shared cooldown of 60 sec on all Ultimate powers.",
+    "tooltip": "Deals 793 Fire Damage to your primary target and 528 Fire Damage to nearby foes. + Applies Clinging Flames to affected targets, dealing 140 Fire Damage every 2 sec for 12 sec and may leap to nearby foes. + Applies Unstable Accelerant to affected targets for 12 sec. + Unstable Accelerant reduces resistance to your Burning effects by 50%. Clinging Flames, Leaping Flames, Fire Snake, and Pyre Patches are considered Burning effects. + Creates a Scorched Earth on the main target for 12 sec, causing affected targets within 25ft to take 10% increased Fire Damage. This effect is considered to be a Ultimate Rune. + Activates a shared cooldown of 60 sec on all Ultimate powers.",
     "apply_tag": [
       "Clinging Flames",
       "Unstable Accelerant",
@@ -46690,6 +46690,269 @@
       "Hi-Pan Event: Reward"
     ],
     "icon_override": "Sidekick_Azure",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1104,
+    "powerset_id": "Device",
+    "framework_id": "Sidekick",
+    "name": "Frostbite",
+    "tier": null,
+    "power_type": "CONTROLLABLE_PET",
+    "advantages": [],
+    "activation_type": "CLICK",
+    "cost": null,
+    "activation_time": 1,
+    "max_duration": 900,
+    "tick_rate": null,
+    "cooldown": 300,
+    "range_tags": [
+      "Targets self"
+    ],
+    "tooltip": "Role: Melee DPS + Damage type: Percing + Special effects: Chill, Hard Frost, Knock Up + You may only have one Sidekick active at one time. + This item cannot be used in PVP. + This item is not affected by cooldown reduction.",
+    "apply_tag": [
+      "Knock Back",
+      "Disorient",
+      "Root",
+      "Frail Armor"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [
+      "Piercing"
+    ],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [
+      "Winter Event: Reward"
+    ],
+    "icon_override": "Sidekick_Frostbite",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1105,
+    "powerset_id": "PVD",
+    "framework_id": "Gadgeteering",
+    "name": "Ice Carver",
+    "tier": null,
+    "power_type": "MELEE_AOE_DAMAGE",
+    "advantages": [],
+    "activation_type": "MAINTAIN",
+    "cost": "35+20",
+    "activation_time": 0.5,
+    "max_duration": 5,
+    "tick_rate": 0.5,
+    "cooldown": null,
+    "range_tags": [
+      "Targets foe (5 max)",
+      "10 feet",
+      "2.5 feet Cylinder"
+    ],
+    "tooltip": "Deals 277 Cold Damage every 0.5 sec to up to 5 targets. + Deals an additional 20% base damage to targets trapped in an Ice Cage. + Each hit has a 10% chance to apply Chill. Chill reduces the target's movement speed by 42% for 16 sec and occasionally traps targets in an Ice Cage. Stacks up to 3 times.",
+    "apply_tag": [
+      "Chill"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [
+      "Ice Cage"
+    ],
+    "filter_tag": [],
+    "damage_type": [
+      "Cold"
+    ],
+    "damage_values": "277",
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [
+      150
+    ],
+    "source": [
+      "Winter Event: Clarence"
+    ],
+    "icon_override": "PVD_IceCarver",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1106,
+    "powerset_id": "PVD",
+    "framework_id": "Earth",
+    "name": "Frostheave",
+    "tier": null,
+    "power_type": "MELEE_DAMAGE",
+    "advantages": [],
+    "activation_type": "CHARGE",
+    "cost": "42-77",
+    "activation_time": 0.67,
+    "max_duration": 1.33,
+    "tick_rate": null,
+    "cooldown": null,
+    "range_tags": [
+      "Targets foe",
+      "10 feet"
+    ],
+    "tooltip": "Deals 345-980 Cold Damage to your target, and deals an additional 5% base damage for each of your Chill stacks on the target. + If you are affected by Cold Snap, deals 75-213 Cold Damage to up to 5 targets within 10ft. + Has a 20-60% chance to trap your target in an Ice Cage for up to 10 sec, rooting them in place while the structure is active. Targets affected by your Ice Cage also take 78 Cold Damage every 1 sec. When an Ice Cage expires, deals 231 Cold Damage to up to 5 targets within 10ft.",
+    "apply_tag": [
+      "Ice Cage"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [
+      "Chill",
+      "Cold Snap"
+    ],
+    "filter_tag": [],
+    "damage_type": [
+      "Cold"
+    ],
+    "damage_values": "980",
+    "healing_values": null,
+    "control_values": "Root=10",
+    "scaling_stats": [],
+    "power_dependency": [
+      425
+    ],
+    "source": [
+      "Winter Event: Finkle Foundry Alert"
+    ],
+    "icon_override": "PVD_Frostheave",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1107,
+    "powerset_id": "PVD",
+    "framework_id": "Earth",
+    "name": "Frigid Onslaught",
+    "tier": null,
+    "power_type": "MELEE_AOE_DAMAGE",
+    "advantages": [],
+    "activation_type": "COMBO",
+    "cost": "26-33",
+    "activation_time": "0.67-0.83",
+    "max_duration": null,
+    "tick_rate": null,
+    "cooldown": null,
+    "range_tags": [
+      "Targets foe (5 max)",
+      "10 feet",
+      "120 degree Cone"
+    ],
+    "tooltip": "Deals 260-434 Cold Damage and has 15% chance to apply Chill affected targets. Chill reduces the target's movement speed by 42% for 16 sec and occasionally traps targets in an Ice Cage. Stacks up to 3 times. + Last hit has 50% chance to apply Hard Frost. Hard Frost reduces resistance to Cold Damage by 18% for 15 sec.",
+    "apply_tag": [
+      "Chill",
+      "Hard Frost"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [
+      "Cold"
+    ],
+    "damage_values": "434",
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [
+      418
+    ],
+    "source": [
+      "Winter Event: Finkle Foundry Alert"
+    ],
+    "icon_override": "PVD_FrigidOnslaught",
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "power_id": 1108,
+    "powerset_id": "Energy_Projector",
+    "framework_id": "Ice",
+    "name": "Frost Beam",
+    "tier": 3,
+    "power_type": "RANGED_DAMAGE",
+    "advantages": [
+      1,
+      2,
+      204,
+      247,
+      704,
+      3,
+      5
+    ],
+    "activation_type": "MAINTAIN",
+    "cost": "45+22",
+    "activation_time": 1,
+    "max_duration": 5,
+    "tick_rate": 1,
+    "cooldown": null,
+    "range_tags": [
+      "Targets foe",
+      "100 feet"
+    ],
+    "tooltip": "Deals 230 Cold Damage every 1 sec to foes in the target area. + 10% chance every 1 sec to apply Chill.  Chill reduces the target's movement speed by 42% for 16 sec and occasionally traps targets in an Ice Cage. Stacks up to 3 times. + After 1 sec, reduces the Perception of affected targets by 500% while this power is maintained.",
+    "apply_tag": [
+      "Chill",
+      "Ice Cage",
+      "Perception"
+    ],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [
+      "Cold"
+    ],
+    "damage_values": "230",
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [],
+    "icon_override": "Ice_FrostBeam",
+    "is_disabled": true,
+    "display_override": null
+  },
+  {
+    "power_id": 1109,
+    "powerset_id": "Travel_Power",
+    "framework_id": "Superspeed",
+    "name": "Ice Skating",
+    "tier": null,
+    "power_type": "TRAVEL_POWER",
+    "advantages": [
+      8,
+      9,
+      297
+    ],
+    "activation_type": "TOGGLE",
+    "cost": null,
+    "activation_time": 1.5,
+    "max_duration": null,
+    "tick_rate": null,
+    "cooldown": 1,
+    "range_tags": [
+      "Targets self"
+    ],
+    "tooltip": "Grants 100% Run Speed while active. Outside of Combat, you build up speed over time. After 4 sec, you gain +85% Run Speed. After 10 sec, you gain an additional +85% Run Speed. While moving quickly, your jump speed is slightly increases and foes are less likely to notice you. While active, you suffer a -9.4% penalty to Power Cost Discount and your Energy Building strength is reduced by 15%.",
+    "apply_tag": [],
+    "refresh_tag": [],
+    "synergy_tag": [],
+    "filter_tag": [],
+    "damage_type": [],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "scaling_stats": [],
+    "power_dependency": [],
+    "source": [
+      "Z Store (Limited)"
+    ],
+    "icon_override": "TravelPower_IceSkating",
     "is_disabled": false,
     "display_override": null
   }
