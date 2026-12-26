@@ -46879,27 +46879,24 @@
     "advantages": [
       1,
       2,
-      204,
-      247,
-      704,
+      728,
+      729,
       3,
       5
     ],
     "activation_type": "MAINTAIN",
-    "cost": "45+22",
-    "activation_time": 1,
+    "cost": "24+17",
+    "activation_time": 0.5,
     "max_duration": 5,
-    "tick_rate": 1,
+    "tick_rate": 0.5,
     "cooldown": null,
     "range_tags": [
       "Targets foe",
       "100 feet"
     ],
-    "tooltip": "Deals 230 Cold Damage every 1 sec to foes in the target area. + 10% chance every 1 sec to apply Chill.  Chill reduces the target's movement speed by 42% for 16 sec and occasionally traps targets in an Ice Cage. Stacks up to 3 times. + After 1 sec, reduces the Perception of affected targets by 500% while this power is maintained.",
+    "tooltip": "Deals 228 Cold Damage every 0.5 sec to your target. + 20% chance every hit to apply Chill. Chill reduces the target's movement speed by 42% for 16 sec and occasionally traps targets in an Ice Cage. Stacks up to 3 times.",
     "apply_tag": [
-      "Chill",
-      "Ice Cage",
-      "Perception"
+      "Chill"
     ],
     "refresh_tag": [],
     "synergy_tag": [],
@@ -46907,7 +46904,7 @@
     "damage_type": [
       "Cold"
     ],
-    "damage_values": "230",
+    "damage_values": "228",
     "healing_values": null,
     "control_values": null,
     "scaling_stats": [],

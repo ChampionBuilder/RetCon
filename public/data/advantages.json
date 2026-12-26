@@ -1853,7 +1853,7 @@
     "advantage_id": 106,
     "name": "Concentrated Shots",
     "points_cost": 2,
-    "tooltip": "Increases the base damage by 25%, but you can no longer move while maintaining it.",
+    "tooltip": "Increases the base damage by 40%, but you can no longer move while maintaining it.",
     "apply_tag": [],
     "refresh_tag": [],
     "synergy_tag": [],
@@ -13185,6 +13185,44 @@
     "synergy_tag": [],
     "filter_tag": [],
     "damage_type": [],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "advantage_id": 728,
+    "name": "Deep Freeze",
+    "points_cost": 2,
+    "tooltip": "Deals 25% more base damage against targets affected by your Hard Frost",
+    "apply_tag": [],
+    "refresh_tag": [],
+    "synergy_tag": [
+      "Hard Frost"
+    ],
+    "filter_tag": [],
+    "damage_type": [],
+    "damage_values": null,
+    "healing_values": null,
+    "control_values": null,
+    "is_disabled": false,
+    "display_override": null
+  },
+  {
+    "advantage_id": 729,
+    "name": "Frost Bloom",
+    "points_cost": 2,
+    "tooltip": "Each hit deals 20% of its damage as Cold Damage to up to 5 foes within 10ft of your target. + While you are affected by Cold Snap, a second burst also goes off around you.",
+    "apply_tag": [],
+    "refresh_tag": [],
+    "synergy_tag": [
+      "Cold Snap"
+    ],
+    "filter_tag": [],
+    "damage_type": [
+      "Cold"
+    ],
     "damage_values": null,
     "healing_values": null,
     "control_values": null,

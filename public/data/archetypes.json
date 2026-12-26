@@ -616,7 +616,8 @@
       "name": "The Invincible",
       "unlockType": [
         2,
-        13
+        13,
+        4
       ],
       "group": 3,
       "superStatList": [
