@@ -3236,7 +3236,7 @@
     ],
     "icon_override": "Mod_DUC",
     "is_disabled": false,
-    "display_override": null,
+    "display_override": "description_only",
     "mod_types": [
       "Offense"
     ],
@@ -4059,7 +4059,7 @@
     ],
     "icon_override": "Mod_Brilliance",
     "is_disabled": false,
-    "display_override": null,
+    "display_override": "description_only",
     "mod_types": [
       "Defense"
     ],
@@ -4082,11 +4082,11 @@
     "mod_id": 116,
     "mod_type": "Utility",
     "name": "Qliphotic Energies",
-    "mod_bonus": "Max_Energy;Energy_Regeneration",
+    "mod_bonus": "Max_Energy;Energy_Regen",
     "rank_5": null,
     "rank_7": null,
-    "rank_9": "20;25",
-    "tooltip": "Increases your max energy by 25. + While in combat, grants you +25 energy every 5 secs. + The effect of this mod cannot stack.",
+    "rank_9": "20;5s25",
+    "tooltip": "ncreases your max energy by 20. + While in combat, grants you +25 energy every 5 secs. + The effect of this mod cannot stack.",
     "stackable": false,
     "tag": [
       "Utility"
@@ -4096,7 +4096,7 @@
     ],
     "icon_override": "Mod_QE",
     "is_disabled": false,
-    "display_override": null,
+    "display_override": "description_only",
     "mod_types": [
       "Utility"
     ],
@@ -4108,9 +4108,9 @@
         }
       },
       {
-        "type": "Energy_Regeneration",
+        "type": "Energy_Regen",
         "values_by_rank": {
-          "9": 25
+          "9": "5s25"
         }
       }
     ]
@@ -4395,7 +4395,7 @@
     "rank_5": 6,
     "rank_7": 8,
     "rank_9": 10,
-    "tooltip": "Increases power's damage from Fireframework by %rank_value%%. + The effect of this mod cannot stack.",
+    "tooltip": "Increases power's damage from Fire framework by %rank_value%%. + The effect of this mod cannot stack.",
     "stackable": false,
     "tag": [
       "Damage Mod"
@@ -5224,7 +5224,7 @@
     "mod_id": 150,
     "mod_type": "Offense",
     "name": "Sharpened Claws",
-    "mod_bonus": "Armor_Penetration_Force",
+    "mod_bonus": "Armor_Penetration_Bestial",
     "rank_5": 5,
     "rank_7": 10,
     "rank_9": 15,
@@ -5244,7 +5244,7 @@
     ],
     "bonuses": [
       {
-        "type": "Armor_Penetration_Force",
+        "type": "Armor_Penetration_Bestial",
         "values_by_rank": {
           "5": 5,
           "7": 10,

@@ -1770,7 +1770,7 @@ h3 {
 .archetype-selection-choice,
 .archetype-power-selection-choice,
 .role-selection-choice,
-.specialization-role-choice,
+.specialization-tree-choice,
 .specialization-mastery-choice {
   border: 1px solid var(--choice-border);
   border-radius: 3px;
@@ -1791,8 +1791,8 @@ h3 {
 .archetype-power-selection-choice:focus-visible,
 .role-selection-choice:hover,
 .role-selection-choice:focus-visible,
-.specialization-role-choice:hover,
-.specialization-role-choice:focus-visible,
+.specialization-tree-choice:enabled:hover,
+.specialization-tree-choice:focus-visible,
 .specialization-mastery-choice:hover,
 .specialization-mastery-choice:focus-visible {
   border-color: var(--choice-hover-border);
@@ -1805,7 +1805,7 @@ h3 {
 .archetype-selection-choice--current,
 .archetype-power-selection-choice--current,
 .role-selection-choice--current,
-.specialization-role-choice--current,
+.specialization-tree-choice--current,
 .specialization-mastery-choice--current {
   border-color: var(--choice-current-border);
   background: var(--choice-current-background);
@@ -1815,7 +1815,7 @@ h3 {
 .talent-choice--taken:not(.talent-choice--current),
 .power-selection-choice--taken:not(.power-selection-choice--current),
 .advantage-selection-choice--selected,
-.specialization-role-choice--taken:not(.specialization-role-choice--current) {
+.specialization-tree-choice--taken:not(.specialization-tree-choice--current) {
   border-color: var(--choice-taken-border);
   background: var(--choice-taken-background);
   box-shadow: var(--choice-taken-shadow);
@@ -1825,7 +1825,7 @@ h3 {
 .talent-choice--taken:not(.talent-choice--current) > span,
 .power-selection-choice--taken:not(.power-selection-choice--current) .power-selection-choice__label,
 .advantage-selection-choice--selected .advantage-selection-choice__label,
-.specialization-role-choice--taken:not(.specialization-role-choice--current) span {
+.specialization-tree-choice--taken:not(.specialization-tree-choice--current) span {
   color: var(--selected-power-accent);
 }
 
@@ -2327,34 +2327,23 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .specialization-selection-layout:not(
-      .specialization-selection-layout--single
-    ) {
+  .specialization-selection-dialog .specialization-selection-layout {
     grid-template-columns: minmax(0, 1fr);
     overflow-y: auto;
   }
 
-  .specialization-selection-layout:not(
-      .specialization-selection-layout--single
-    )
-    .specialization-role-picker {
+  .specialization-selection-layout .specialization-tree-picker {
     grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
     overflow-y: visible;
     padding: 12px 16px 8px;
   }
 
-  .specialization-selection-layout:not(
-      .specialization-selection-layout--single
-    )
-    .specialization-dialog-option-list {
+  .specialization-selection-layout .specialization-dialog-option-list {
     overflow-y: visible;
     padding: 8px 16px 16px;
   }
 
-  .specialization-selection-layout:not(
-      .specialization-selection-layout--single
-    )
-    .specialization-dialog-empty {
+  .specialization-selection-layout .specialization-dialog-empty {
     min-height: 120px;
     padding: 8px 16px 16px;
     transform: none;
@@ -4885,10 +4874,6 @@ h3 {
   width: min(590px, calc(100vw - 44px));
 }
 
-.specialization-selection-dialog--stat {
-  width: min(360px, calc(100vw - 44px));
-}
-
 .specialization-mastery-dialog {
   width: min(360px, calc(100vw - 44px));
 }
@@ -4908,11 +4893,7 @@ h3 {
   min-height: 0;
 }
 
-.specialization-selection-layout--single {
-  display: block;
-}
-
-.specialization-role-picker {
+.specialization-tree-picker {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-content: start;
@@ -4922,7 +4903,34 @@ h3 {
   padding: 12px 0 16px 16px;
 }
 
-.specialization-role-choice,
+.specialization-tree-picker__label {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-bottom: 3px;
+  color: #b6bfce;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.specialization-tree-choice:disabled {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.specialization-tree-choice--current:disabled {
+  filter: grayscale(0.55);
+  opacity: 1;
+}
+
+.specialization-tree-choice--taken:disabled {
+  filter: grayscale(0.65);
+  opacity: 0.85;
+}
+
+.specialization-tree-choice,
 .specialization-mastery-choice {
   display: grid;
   min-width: 0;
@@ -4934,19 +4942,20 @@ h3 {
   gap: 2px 8px;
 }
 
-.specialization-role-choice .sprite-icon,
+.specialization-tree-choice .sprite-icon,
 .specialization-mastery-choice .sprite-icon {
   grid-row: 1 / 3;
 }
 
-.specialization-role-choice {
+.specialization-tree-choice {
   min-height: 36px;
+  padding: 2px 4px;
   grid-template-columns: 22px minmax(0, 1fr);
   grid-template-rows: 16px;
   gap: 0 3px;
 }
 
-.specialization-role-choice .sprite-icon {
+.specialization-tree-choice .sprite-icon {
   grid-row: auto;
   width: 21px !important;
   height: 21px !important;
@@ -4961,7 +4970,7 @@ h3 {
   grid-row: auto;
 }
 
-.specialization-role-choice span,
+.specialization-tree-choice span,
 .specialization-mastery-choice span {
   overflow: hidden;
   color: #9ebaff;
@@ -4971,7 +4980,7 @@ h3 {
   white-space: nowrap;
 }
 
-.specialization-role-choice--commander span {
+.specialization-tree-choice--long span {
   font-size: 12px;
 }
 
@@ -4983,7 +4992,7 @@ h3 {
   white-space: nowrap;
 }
 
-.specialization-role-points {
+.specialization-tree-points {
   display: grid;
   min-height: 36px;
   align-content: center;
@@ -4996,7 +5005,11 @@ h3 {
   text-align: center;
 }
 
-.specialization-role-points span:not(.specialization-role-points__value) {
+.specialization-tree-points--stat {
+  grid-column: 1 / -1;
+}
+
+.specialization-tree-points span:not(.specialization-tree-points__value) {
   color: #9ebaff;
   font-size: 10px;
   font-weight: 700;
@@ -5004,7 +5017,7 @@ h3 {
   text-transform: uppercase;
 }
 
-.specialization-role-points__value {
+.specialization-tree-points__value {
   color: #f3f7ff;
   font-size: 14px;
   font-weight: 700;
@@ -5016,10 +5029,6 @@ h3 {
   min-height: 0;
   overflow-y: auto;
   padding: 12px 12px 14px 8px;
-}
-
-.specialization-selection-layout--single .specialization-dialog-option-list {
-  padding-left: 16px;
 }
 
 .specialization-option--editable {
@@ -5062,14 +5071,9 @@ h3 {
 }
 
 .specialization-dialog-empty {
-  padding: 14px 16px 16px;
   margin: 0;
   color: #7c859c;
   font-size: 13px;
-}
-
-.specialization-selection-layout:not(.specialization-selection-layout--single)
-  .specialization-dialog-empty {
   display: grid;
   min-height: 100%;
   place-items: center;
@@ -5108,7 +5112,7 @@ h3 {
   .workspace-grid .archetype-badge,
   .workspace-grid .role-button,
   .workspace-grid .specialization-tree__header,
-  .workspace-grid .specialization-role-points__value {
+  .workspace-grid .specialization-tree-points__value {
     font-size: 13px;
   }
 

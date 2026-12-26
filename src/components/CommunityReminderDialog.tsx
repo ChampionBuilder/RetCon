@@ -12,36 +12,25 @@ export function CommunityReminderDialog({
 }: CommunityReminderDialogProps) {
   return (
     <ModalDialog
-      ariaLabel="What's New?"
+      ariaLabel="Welcome to RetCon"
       className="community-reminder-dialog"
       closeOnBackdrop={false}
-      title="What's New?"
+      title="Welcome to RetCon"
       onClose={onClose}
     >
       <div className="community-reminder-dialog__content">
         <section>
-          <h4>VERTICAL LAYOUT BETA</h4>
+          <h4>DID YOU KNOW?</h4>
           <p>
-            <strong>
-              A new vertical layout is now available for portrait-oriented
-              screens.
-            </strong>
-          </p>
-          <p>
-            This layout is still in beta and needs real-world testing. It will
-            continue to evolve based on your feedback.
+            You can change your CAMS type by clicking the <strong>CAMS icon</strong>.
           </p>
         </section>
         <section>
           <h4>FEEDBACK</h4>
           <p>
-            Found a bug, an awkward interaction, or something that could work
-            better in the vertical layout?
-          </p>
-          <p>
-            Share it on the{` `}
+            Found a bug or have an idea for RetCon? Let us know in the{" "}
             <a href={feedbackThreadUrl} rel="noreferrer" target="_blank">
-              RetCon thread on the Official CO Discord
+              RetCon thread on the official Champions Online Discord
             </a>
             .
           </p>

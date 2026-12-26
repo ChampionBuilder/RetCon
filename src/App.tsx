@@ -1890,6 +1890,11 @@ function App() {
   }
 
   function selectCurrentSpecializationTree(slotIndex: number, treeId: number) {
+    if (slotIndex === 0) {
+      selectCurrentSuperStat(0, treeId);
+      return;
+    }
+
     selectSpecializationTree(slotIndex, treeId, isFreeform);
   }
 
@@ -2250,6 +2255,8 @@ function App() {
             onToggle={() => toggleWorkspacePanel("gear")}
           >
             <GearPanel
+              camsIconName={camsIconName}
+              camsLevel={camsLevel}
               gearSlots={gearSlots}
               selectedSuperStats={selectedSuperStats}
               onOpenFillMods={openGearFillModsDialog}
@@ -2427,7 +2434,11 @@ function App() {
         <SpecializationSelectionDialog
           anchor={specializationTreeDialogAnchor}
           points={specializationPointsBySlot[activeSpecializationTreeSlot] ?? []}
-          selectedRoleTreeIds={selectedSpecializationTreeIds.slice(1)}
+          selectedIds={
+            activeSpecializationTreeSlot === 0
+              ? selectedSuperStatIds
+              : selectedSpecializationTreeIds.slice(1)
+          }
           slotIndex={activeSpecializationTreeSlot}
           tree={selectedSpecializationTrees[activeSpecializationTreeSlot]}
           trees={specializationTrees}

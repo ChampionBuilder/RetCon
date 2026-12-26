@@ -1,10 +1,12 @@
 import type { SuperStat } from "@/types/character";
-import type { GearBonus, GearBuildSlot, GearItem } from "@/types/gear";
+import type { GearBonus, GearBuildSlot, GearItem, GearModRank } from "@/types/gear";
 import {
   formatBonusType,
   getGearBonusValue,
   getRankedGearBonusValue,
   getResolvedBonusTypes,
+  isEnergyRegenBonus,
+  parseEnergyRegen,
   statBonusOrderIndex,
 } from "./gearBonusFormatting";
 import {
@@ -12,6 +14,13 @@ import {
   getOverriddenSetBonusPieces,
   getSetPieceBonusTiers,
 } from "./gearSetBonuses";
+
+const resourceTypes = ["Max_HP", "Max_Energy", "Energy_Regeneration"];
+const resourceTypesByKey = new Map(
+  resourceTypes.map((type) => [normalizeTotalType(type), type]),
+);
+
+type BonusSource = Pick<GearItem, "bonuses">;
 
 function addBonusToTotals(
   totals: Map<string, number>,
@@ -22,7 +31,8 @@ function addBonusToTotals(
     return;
   }
 
-  const normalizedType = type.trim();
+  const normalizedType =
+    resourceTypesByKey.get(normalizeTotalType(type)) ?? type.trim();
 
   totals.set(normalizedType, (totals.get(normalizedType) ?? 0) + value);
 }
@@ -93,12 +103,6 @@ function isResistanceTotal(type: string) {
   );
 }
 
-function isMaxResourceTotal(type: string) {
-  const normalizedType = normalizeTotalType(type);
-
-  return normalizedType === "max_hp" || normalizedType === "max_energy";
-}
-
 function isCostCooldownTotal(type: string) {
   const normalizedType = normalizeTotalType(type);
 
@@ -143,8 +147,9 @@ function getTotalSortBucket(type: string) {
     return 70;
   }
 
-  if (isMaxResourceTotal(type)) {
-    return 80;
+  const resourceIndex = resourceTypes.indexOf(type);
+  if (resourceIndex >= 0) {
+    return 80 + resourceIndex;
   }
 
   if (isCostCooldownTotal(type)) {
@@ -208,12 +213,6 @@ function getResistanceSortRank(type: string) {
   }
 
   return 10;
-}
-
-function getMaxResourceSortRank(type: string) {
-  const normalizedType = normalizeTotalType(type);
-
-  return normalizedType === "max_hp" ? 0 : 1;
 }
 
 function getCostCooldownSortRank(type: string) {
@@ -314,34 +313,44 @@ function addSetPieceBonusesToTotals(
 export function getGearTotals(
   gearSlots: GearBuildSlot[],
   selectedSuperStats: (SuperStat | null)[],
+  extraSource: BonusSource | null = null,
 ) {
   const totals = new Map<string, number>();
 
-  gearSlots.forEach((gearSlot) => {
-    gearSlot.gear?.bonuses.forEach((bonus) => {
-      addResolvedBonusToTotals(
-        totals,
-        bonus,
-        getGearBonusValue(bonus),
-        selectedSuperStats,
-      );
+  function addItemBonuses(item: BonusSource, rank?: GearModRank) {
+    item.bonuses.forEach((bonus) => {
+      if (isEnergyRegenBonus(bonus)) {
+        const regen = parseEnergyRegen(
+          rank ? bonus.values_by_rank?.[String(rank)] : bonus.value,
+        );
+        if (regen) {
+          addBonusToTotals(totals, "Energy_Regeneration", regen.amount / regen.seconds);
+        }
+        return;
+      }
+
+      const value = rank
+        ? getRankedGearBonusValue(bonus, rank)
+        : getGearBonusValue(bonus);
+      addResolvedBonusToTotals(totals, bonus, value, selectedSuperStats);
     });
+  }
+
+  if (extraSource) {
+    addItemBonuses(extraSource);
+  }
+
+  gearSlots.forEach((gearSlot) => {
+    if (gearSlot.gear) {
+      addItemBonuses(gearSlot.gear);
+    }
 
     gearSlot.selectedMods.forEach((selectedMod) => {
       if (!selectedMod?.rank) {
         return;
       }
 
-      const selectedRank = selectedMod.rank;
-
-      selectedMod.mod.bonuses.forEach((bonus) => {
-        addResolvedBonusToTotals(
-          totals,
-          bonus,
-          getRankedGearBonusValue(bonus, selectedRank),
-          selectedSuperStats,
-        );
-      });
+      addItemBonuses(selectedMod.mod, selectedMod.rank);
     });
   });
 
@@ -411,10 +420,6 @@ export function getGearTotals(
 
     if (isCriticalTotal(typeA) && isCriticalTotal(typeB)) {
       return getCriticalSortRank(typeA) - getCriticalSortRank(typeB);
-    }
-
-    if (isMaxResourceTotal(typeA) && isMaxResourceTotal(typeB)) {
-      return getMaxResourceSortRank(typeA) - getMaxResourceSortRank(typeB);
     }
 
     if (isCostCooldownTotal(typeA) && isCostCooldownTotal(typeB)) {

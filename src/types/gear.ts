@@ -1,3 +1,5 @@
+export type GearDisplayOverride = "description_only" | "bonuses_only" | null;
+
 export type GearBonus = {
   type: string;
   value?: number | string;
@@ -17,6 +19,7 @@ export type GearItem = {
   gear_type: "Offense" | "Defense" | "Utility" | string;
   name: string;
   gear_tooltip: string | null;
+  display_override?: GearDisplayOverride;
   gear_bonus: string | null;
   set_tooltip: string | null;
   set_bonus: string | null;
@@ -48,6 +51,7 @@ export type GearMod = {
   rank_7: number | string | null;
   rank_9: number | string | null;
   tooltip: string | null;
+  display_override?: GearDisplayOverride;
   stackable?: boolean | string | null;
   tag: string[];
   source: string[];

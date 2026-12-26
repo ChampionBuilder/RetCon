@@ -10,11 +10,12 @@ import {
   type SpecializationTreePoints,
 } from "./specializations";
 import { SpriteIcon } from "@/shared/ui/SpriteIcon";
+import { getStatIconName } from "@/shared/utils/icons";
 
 type SpecializationSelectionDialogProps = {
   anchor: DialogAnchor;
   points: SpecializationTreePoints;
-  selectedRoleTreeIds: number[];
+  selectedIds: number[];
   slotIndex: SpecializationSlotIndex;
   tree: SpecializationTree | null;
   trees: SpecializationTree[];
@@ -32,7 +33,7 @@ type SpecializationSelectionDialogProps = {
 export function SpecializationSelectionDialog({
   anchor,
   points,
-  selectedRoleTreeIds,
+  selectedIds,
   slotIndex,
   tree,
   trees,
@@ -42,19 +43,17 @@ export function SpecializationSelectionDialog({
   onClose,
   onSelectTree,
 }: SpecializationSelectionDialogProps) {
-  const roleTrees = trees.filter((candidateTree) => candidateTree.id >= 9);
+  const isStatTree = slotIndex === 0;
+  const choices = trees.filter(({ id }) =>
+    isStatTree ? id > 0 && id < 9 : id >= 9,
+  );
   const totalPoints = getSpecializationTreePoints(points);
 
   return (
     <AnchoredSelectionDialog
       anchor={anchor}
       ariaLabel="Select specialization"
-      className={[
-        "specialization-selection-dialog",
-        slotIndex === 0 ? "specialization-selection-dialog--stat" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className="specialization-selection-dialog"
       closeAriaLabel="Close specialization selection"
       menuChildren={
         <>
@@ -72,58 +71,79 @@ export function SpecializationSelectionDialog({
       }
       onClose={onClose}
     >
-      <div
-        className={
-          slotIndex > 0 && canChangeTree
-            ? "specialization-selection-layout"
-            : "specialization-selection-layout specialization-selection-layout--single"
-        }
-      >
-        {slotIndex > 0 && canChangeTree ? (
-          <div className="specialization-role-picker">
-            {roleTrees.map((roleTree) => {
-              const isCurrent = tree?.id === roleTree.id;
-              const isTaken =
-                !isCurrent &&
-                selectedRoleTreeIds.some((treeId) => treeId === roleTree.id);
-
-              return (
-                <button
-                  className={[
-                    "specialization-role-choice",
-                    isCurrent ? "specialization-role-choice--current" : "",
-                    isTaken ? "specialization-role-choice--taken" : "",
-                    roleTree.name === "Commander"
-                      ? "specialization-role-choice--commander"
-                      : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                  key={roleTree.id}
-                  title={roleTree.tip}
-                  type="button"
-                  onClick={() => onSelectTree(slotIndex, roleTree.id)}
-                >
-                  <SpriteIcon
-                    name={getSpecializationTreeIcon(roleTree)}
-                    size={24}
-                  />
-                  <span>{roleTree.name}</span>
-                </button>
-              );
-            })}
-            <div
-              aria-label={`Specialization points: ${totalPoints} of ${specializationPointMax}`}
-              className="specialization-role-points"
-              title="Specialization point budget"
-            >
-              <span>Points</span>
-              <span className="specialization-role-points__value">
-                {`${totalPoints}/${specializationPointMax}`}
-              </span>
+      <div className="specialization-selection-layout">
+        <div className="specialization-tree-picker">
+          {!canChangeTree ? (
+            <div className="specialization-tree-picker__label">
+              <svg
+                aria-hidden="true"
+                width="13"
+                height="13"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
+                <rect x="3" y="7" width="10" height="8" rx="1.5" />
+                <path d="M5 7V4a3 3 0 0 1 6 0v3M8 10v2" />
+              </svg>
+              Locked by Archetype
             </div>
+          ) : isStatTree ? (
+            <div className="specialization-tree-picker__label">
+              Primary Super Stat
+            </div>
+          ) : null}
+          {choices.map((choice) => {
+            const isCurrent = tree?.id === choice.id;
+            const isTaken = !isCurrent && selectedIds.includes(choice.id);
+
+            return (
+              <button
+                aria-pressed={isCurrent}
+                className={[
+                  "specialization-tree-choice",
+                  isCurrent ? "specialization-tree-choice--current" : "",
+                  isTaken ? "specialization-tree-choice--taken" : "",
+                  choice.name.length > 10
+                    ? "specialization-tree-choice--long"
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                disabled={!canChangeTree}
+                key={choice.id}
+                title={choice.tip}
+                type="button"
+                onClick={() => onSelectTree(slotIndex, choice.id)}
+              >
+                <SpriteIcon
+                  name={
+                    isStatTree
+                      ? getStatIconName(choice.name)
+                      : getSpecializationTreeIcon(choice)
+                  }
+                  size={24}
+                />
+                <span>{choice.name}</span>
+              </button>
+            );
+          })}
+          <div
+            aria-label={`Specialization points: ${totalPoints} of ${specializationPointMax}`}
+            className={
+              isStatTree
+                ? "specialization-tree-points specialization-tree-points--stat"
+                : "specialization-tree-points"
+            }
+            title="Specialization point budget"
+          >
+            <span>Points</span>
+            <span className="specialization-tree-points__value">
+              {`${totalPoints}/${specializationPointMax}`}
+            </span>
           </div>
-        ) : null}
+        </div>
 
         {tree ? (
           <div className="specialization-dialog-option-list">
@@ -199,7 +219,7 @@ export function SpecializationSelectionDialog({
           </div>
         ) : (
           <p className="specialization-dialog-empty">
-            Select a specialization tree first
+            {isStatTree ? "Select a primary super stat" : "Select a role tree"}
           </p>
         )}
       </div>

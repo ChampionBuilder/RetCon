@@ -6,6 +6,7 @@ import {
 import {
   formatBonusSegment,
   formatSignedBonusValue,
+  getGearTooltipDisplay,
   statBonusOrderIndex,
 } from "./gearBonusFormatting";
 import { getGearModDisplayRank } from "./gearModRanks";
@@ -58,7 +59,10 @@ function formatStatModRankLine(
   mod: GearMod,
   rank: GearModRank,
 ) {
-  if (mod.bonuses.length < 2) {
+  if (
+    (mod.mod_type !== "Armoring" && mod.mod_type !== "Enhancement") ||
+    mod.bonuses.length < 2
+  ) {
     return null;
   }
 
@@ -99,11 +103,7 @@ function formatModRankLine(
     return null;
   }
 
-  if (segments.length === 1) {
-    return `R${getGearModDisplayRank(mod, rank)}: ${segments[0]}`;
-  }
-
-  return [`R${getGearModDisplayRank(mod, rank)}:`, ...segments].join("\n");
+  return `R${getGearModDisplayRank(mod, rank)}: ${segments.join(" / ")}`;
 }
 
 function getPrimaryRankValue(mod: GearMod, rank: GearModRank) {
@@ -190,54 +190,40 @@ function cleanModTooltipText(
   );
 }
 
-function hasGeneratedRankTooltip(mod: GearMod) {
-  return !cleanModTooltipText(mod.tooltip, mod) && mod.bonuses.length > 0;
-}
-
 export function formatGearModTooltipText(mod: GearMod) {
-  const manualTooltipText = cleanModTooltipText(mod.tooltip, mod);
-  const bonusText = hasRankValueToken(mod.tooltip)
-    ? null
-    : hasGeneratedRankTooltip(mod)
-      ? modRanks
-          .map((rank) => formatModRankLine(mod, rank))
-          .filter(Boolean)
-          .join("\n")
-      : formatGenericModBonus(mod);
-  const lines = [
-    bonusText,
-    manualTooltipText,
-    mod.source.length > 0 ? `Source: ${mod.source.join(", ")}` : null,
-  ].filter(Boolean);
-
-  return lines.join("\n");
+  return formatGearModRankTooltipText(mod, null);
 }
 
 export function formatGearModRankTooltipText(
   mod: GearMod,
   rank: GearModRank | null,
 ) {
-  if (rank === null) {
-    return formatGearModTooltipText(mod);
+  const { showBonuses, showDescription } = getGearTooltipDisplay(mod.display_override);
+  const description = showDescription
+    ? cleanModTooltipText(mod.tooltip, mod, rank)
+    : null;
+  const lines: string[] = [];
+
+  if (showBonuses && !(description && hasRankValueToken(mod.tooltip))) {
+    if (description) {
+      lines.push(formatGenericModBonus(mod));
+    } else if (rank !== null) {
+      lines.push(formatRankBonusSegments(mod, rank).join(" / "));
+    } else {
+      for (const availableRank of modRanks) {
+        const line = formatModRankLine(mod, availableRank);
+        if (line) {
+          lines.push(line);
+        }
+      }
+    }
   }
 
-  const manualTooltipText = cleanModTooltipText(mod.tooltip, mod, rank);
-
-  if (manualTooltipText) {
-    const lines = [
-      hasRankValueToken(mod.tooltip)
-        ? null
-        : formatGenericModBonus(mod),
-      manualTooltipText,
-      mod.source.length > 0 ? `Source: ${mod.source.join(", ")}` : null,
-    ].filter(Boolean);
-
-    return lines.join("\n");
+  if (description) {
+    lines.push(description);
   }
-
-  const segments = formatRankBonusSegments(mod, rank);
-
-  return segments.length > 0
-    ? segments.join("\n")
-    : formatGearModTooltipText(mod);
+  if (mod.source.length > 0) {
+    lines.push(`Source: ${mod.source.join(", ")}`);
+  }
+  return lines.filter(Boolean).join("\n");
 }

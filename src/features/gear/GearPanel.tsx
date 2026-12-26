@@ -7,6 +7,7 @@ import {
   isQuickUnslotClick,
 } from "@/shared/utils/mouseShortcuts";
 import { SpriteIcon } from "@/shared/ui/SpriteIcon";
+import { getCamsBonusSource } from "@/utils/cams";
 import {
   formatBonusType,
   formatSignedBonusValue,
@@ -17,6 +18,8 @@ import { getGearTooltipText } from "./gearTooltips";
 import { getGearTotals } from "./gearTotals";
 
 type GearPanelProps = {
+  camsIconName: string;
+  camsLevel: number;
   gearSlots: GearBuildSlot[];
   selectedSuperStats: (SuperStat | null)[];
   onToggleCollapse: () => void;
@@ -211,9 +214,8 @@ function getDerivedGearTotals(totals: Array<[string, number]>) {
   const totalsByType = new Map(totals);
   const constitution = totalsByType.get("CON") ?? 0;
   const endurance = totalsByType.get("END") ?? 0;
-  const maxHpBonus = totalsByType.get("Max_HP") ?? totalsByType.get("Max HP") ?? 0;
-  const maxEnergyBonus =
-    totalsByType.get("Max_Energy") ?? totalsByType.get("Max Energy") ?? 0;
+  const maxHpBonus = totalsByType.get("Max_HP") ?? 0;
+  const maxEnergyBonus = totalsByType.get("Max_Energy") ?? 0;
   const maxHpFromCon = constitution * 15;
   const maxEnergyFromEnd = endurance;
   const totalMaxHp = maxHpFromCon + maxHpBonus;
@@ -240,6 +242,8 @@ function getDerivedGearTotals(totals: Array<[string, number]>) {
 }
 
 export function GearPanel({
+  camsIconName,
+  camsLevel,
   gearSlots,
   selectedSuperStats,
   onToggleCollapse,
@@ -256,7 +260,11 @@ export function GearPanel({
     title: `${section} Gear`,
     slots: gearSlots.filter((slot) => slot.gearSlot === section),
   }));
-  const totals = getGearTotals(gearSlots, selectedSuperStats);
+  const totals = getGearTotals(
+    gearSlots,
+    selectedSuperStats,
+    getCamsBonusSource(camsIconName, camsLevel),
+  );
   const derivedTotals = getDerivedGearTotals(totals);
 
   function toggleSection(
@@ -585,24 +593,34 @@ export function GearPanel({
           {renderSectionToggle(
             "totals",
             "Totals",
-            "Totals only include selected gear, mods, and listed derived values. They do not represent your full in-game character sheet.",
+            "Totals only include selected gear, mods, CAMS, and listed derived values. They do not represent your full in-game character sheet.",
           )}
 
           {!closedSections.includes("totals") ? (
             totals.length > 0 ? (
               <>
                 <dl className="gear-totals-list">
-                  {totals.map(([type, value]) => (
-                    <div className="gear-totals-list__row" key={type}>
-                      <dt>{formatBonusType(type)}</dt>
-                      <dd>{formatSignedBonusValue(value, type)}</dd>
-                    </div>
-                  ))}
+                  {totals.map(([type, value]) => {
+                    const isEnergyRegen = type === "Energy_Regeneration";
+                    return (
+                      <div className="gear-totals-list__row" key={type}>
+                        <dt>
+                          {isEnergyRegen
+                            ? "Averaged Energy Regen"
+                            : formatBonusType(type)}
+                        </dt>
+                        <dd>
+                          {formatSignedBonusValue(value, type)}
+                          {isEnergyRegen ? "/s" : null}
+                        </dd>
+                      </div>
+                    );
+                  })}
                 </dl>
 
                 {derivedTotals.length > 0 ? (
                   <div className="gear-derived-totals">
-                    <strong>Derived from gear</strong>
+                    <strong>Resource bonuses</strong>
                     <dl className="gear-totals-list gear-totals-list--derived">
                       {derivedTotals.map(([type, value]) => (
                         <div className="gear-totals-list__row" key={type}>

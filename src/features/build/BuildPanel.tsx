@@ -16,6 +16,7 @@ import {
   hasPowerVariantParent,
 } from "@/utils/powerVariantRules";
 import { getPowerAdvantages } from "@/utils/powerAdvantages";
+import { camsIconOptions } from "@/utils/cams";
 import { isEnergyUnlockPower } from "@/utils/powerrules";
 import { SpriteIcon } from "@/shared/ui/SpriteIcon";
 
@@ -59,25 +60,6 @@ type BuildPanelProps = {
   invalidPowerVariantSlotNumbers: Set<number>;
   lockedPowerSlotNumbers: Set<number>;
 };
-
-const camsIconOptions = [
-  {
-    iconName: "CAMS_Generic",
-    label: "Any",
-    tooltip: "Choose any CAMS",
-  },
-  {
-    iconName: "CAMS_Green",
-    label: "Green CAMS",
-    tooltip: "Increases your maximum Health Points by 100/300/600/1200/2000 HP",
-  },
-  {
-    iconName: "CAMS_blue",
-    label: "Blue CAMS",
-    tooltip:
-      "Increases your maximum Energy by 5/15/30/50/75 Energy points.\nIncreases your Energy regeneration by 1/3/6/10/15 Energy per second",
-  },
-];
 
 function formatAdvantageText(selectedAdvantages: Advantage[]) {
   if (selectedAdvantages.length === 0) {

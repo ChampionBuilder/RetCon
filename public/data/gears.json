@@ -1384,7 +1384,7 @@
     "gear_type": "Utility",
     "name": "Distinguished Helmet of Efficiency",
     "gear_tooltip": null,
-    "gear_bonus": "Grants 8 Energy every 2 sec while in combat.;Defense=21;Cooldown_Reduction=51;Cost_Discount=152",
+    "gear_bonus": "Energy_Regen=2s8;Defense=21;Cooldown_Reduction=51;Cost_Discount=152",
     "set_tooltip": null,
     "set_bonus": "2=Super_Stats=20;Non_Super_Stats=10|3=Defense=65;10% bonus to Energy Unlock. 20% in Tank Role.",
     "set_piece_bonus": null,
@@ -1413,6 +1413,10 @@
     "display_override": null,
     "bonuses": [
       {
+        "type": "Energy_Regen",
+        "value": "2s8"
+      },
+      {
         "type": "Defense",
         "value": 21
       },
@@ -1425,9 +1429,7 @@
         "value": 152
       }
     ],
-    "bonus_text": [
-      "Grants 8 Energy every 2 sec while in combat."
-    ],
+    "bonus_text": [],
     "set_piece_bonuses": [],
     "set_piece_bonus_text": [],
     "set_bonuses": [
@@ -2150,7 +2152,7 @@
     "gear_type": "Utility",
     "name": "Virtuous Helmet of Efficiency",
     "gear_tooltip": null,
-    "gear_bonus": "Grants 8 Energy every 2 sec while in combat.;Defense=21;Cooldown_Reduction=51;Cost_Discount=152",
+    "gear_bonus": "Energy_Regen=2s8;Defense=21;Cooldown_Reduction=51;Cost_Discount=152",
     "set_tooltip": null,
     "set_bonus": "2=Super_Stats=15;Resistance=10|3=Healing_Bonus=40;10% bonus to Energy Unlock. 20% in Support Role.",
     "set_piece_bonus": null,
@@ -2179,6 +2181,10 @@
     "display_override": null,
     "bonuses": [
       {
+        "type": "Energy_Regen",
+        "value": "2s8"
+      },
+      {
         "type": "Defense",
         "value": 21
       },
@@ -2191,9 +2197,7 @@
         "value": 152
       }
     ],
-    "bonus_text": [
-      "Grants 8 Energy every 2 sec while in combat."
-    ],
+    "bonus_text": [],
     "set_piece_bonuses": [],
     "set_piece_bonus_text": [],
     "set_bonuses": [

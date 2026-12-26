@@ -1,5 +1,13 @@
 import type { SuperStat } from "@/types/character";
-import type { GearBonus, GearModRank } from "@/types/gear";
+import type { GearBonus, GearDisplayOverride, GearModRank } from "@/types/gear";
+
+export function getGearTooltipDisplay(override?: GearDisplayOverride) {
+  const mode = override?.trim().toLowerCase();
+  return {
+    showBonuses: mode !== "description_only",
+    showDescription: mode !== "bonuses_only",
+  };
+}
 
 export const statBonusOrder = [
   "STR",
@@ -179,6 +187,28 @@ export function formatBonusType(value: string) {
   return formatBonusTypePart(normalizedValue);
 }
 
+export function isEnergyRegenBonus(bonus: GearBonus) {
+  return normalizeBonusType(bonus.type) === "energy_regen";
+}
+
+export function parseEnergyRegen(value: GearBonus["value"]) {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  // XsY grants Y energy every X seconds.
+  const match = value.trim().match(/^(\d+)s(\d+)$/iu);
+  if (!match) {
+    return null;
+  }
+
+  const seconds = Number(match[1]);
+  const amount = Number(match[2]);
+  return Number.isFinite(seconds) && seconds > 0 && Number.isFinite(amount)
+    ? { seconds, amount }
+    : null;
+}
+
 export function parseGearBonusValue(value: number | string | undefined) {
   if (typeof value === "number") {
     return value;
@@ -267,10 +297,22 @@ export function formatResolvedBonusSegments(
 
 export function formatBonusSegment(
   bonus: GearBonus,
-  value: number | string | null,
+  value: number | string | null = isEnergyRegenBonus(bonus)
+    ? bonus.value ?? null
+    : getGearBonusValue(bonus),
 ) {
   if (value === null || value === undefined || value === "") {
     return null;
+  }
+
+  if (isEnergyRegenBonus(bonus)) {
+    const regen = parseEnergyRegen(value);
+    if (!regen) {
+      return null;
+    }
+
+    const interval = regen.seconds === 1 ? "second" : `${regen.seconds} seconds`;
+    return `Grants you ${regen.amount} energy every ${interval} while in combat.`;
   }
 
   return `${formatSignedBonusValue(value, bonus.type)} ${formatBonusType(bonus.type)}`;
